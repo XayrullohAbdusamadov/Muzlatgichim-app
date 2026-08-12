@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/gemini_service.dart';
 import '../../data/models/ingredient_model.dart';
@@ -43,24 +44,30 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
 
   Future<void> _openCameraAndScan() async {
     try {
-      final XFile? photo = await _picker.pickImage(
-        source: ImageSource.camera,
-        maxWidth: 1024,
-        maxHeight: 1024,
-        imageQuality: 85,
-      );
+      final status = await Permission.camera.request();
+      if (status.isGranted) {
+        final XFile? photo = await _picker.pickImage(
+          source: ImageSource.camera,
+          maxWidth: 1024,
+          maxHeight: 1024,
+          imageQuality: 85,
+        );
 
-      if (photo != null) {
-        final bytes = await photo.readAsBytes();
-        setState(() {
-          _selectedImageBytes = bytes;
-          _scanResult = null;
-          _selectedForImport.clear();
-        });
-        _runAiScan(bytes);
+        if (photo != null) {
+          final bytes = await photo.readAsBytes();
+          setState(() {
+            _selectedImageBytes = bytes;
+            _scanResult = null;
+            _selectedForImport.clear();
+          });
+          _runAiScan(bytes);
+        }
+      } else {
+        if (mounted) {
+          _showCameraPermissionDeniedDialog();
+        }
       }
     } catch (e) {
-      // Permission denied or camera unavailable
       if (mounted) {
         _showCameraPermissionDeniedDialog();
       }
