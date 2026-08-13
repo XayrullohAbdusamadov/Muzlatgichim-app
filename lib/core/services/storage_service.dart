@@ -13,7 +13,13 @@ class StorageService {
 
   static Future<StorageService> init() async {
     final prefs = await SharedPreferences.getInstance();
-    return StorageService(prefs);
+    final service = StorageService(prefs);
+    // If the pantry key is not set, initialize it with the default initial pantry.
+    // This distinguishes between a new app install and an empty user-cleared pantry.
+    if (!prefs.containsKey(_pantryKey)) {
+      await service.savePantryItems(service._getDefaultInitialPantry());
+    }
+    return service;
   }
 
   // Load ingredients
@@ -34,6 +40,19 @@ class StorageService {
   Future<bool> savePantryItems(List<IngredientModel> items) async {
     final listMap = items.map((e) => e.toMap()).toList();
     return await prefs.setString(_pantryKey, json.encode(listMap));
+  }
+
+  // Overwrite local storage with default mock items
+  Future<List<IngredientModel>> resetPantryToDefault() async {
+    final defaultList = _getDefaultInitialPantry();
+    await savePantryItems(defaultList);
+    return defaultList;
+  }
+
+  // Overwrite local storage with empty list
+  Future<List<IngredientModel>> clearAllPantryItems() async {
+    await savePantryItems([]);
+    return [];
   }
 
   // API Key

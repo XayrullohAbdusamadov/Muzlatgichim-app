@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:audioplayers/audioplayers.dart';
 import '../../core/constants/app_colors.dart';
 import '../../data/models/recipe_model.dart';
 import '../widgets/ios_card.dart';
@@ -19,6 +20,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   Timer? _timer;
   int _secondsLeft = 0;
   bool _isTimerRunning = false;
+  final AudioPlayer _audioPlayer = AudioPlayer();
 
   @override
   void initState() {
@@ -30,6 +32,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _audioPlayer.dispose();
     super.dispose();
   }
 
@@ -63,20 +66,51 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     });
   }
 
-  void _showCookingFinishedDialog() {
+  void _showCookingFinishedDialog() async {
+    try {
+      await _audioPlayer.setReleaseMode(ReleaseMode.loop);
+      await _audioPlayer.play(AssetSource('audio/alarm.m4a'));
+    } catch (e) {
+      debugPrint("Audio error: $e");
+    }
+
+    if (!mounted) return;
+
     showCupertinoDialog(
       context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('🎉 Taom tayyor!'),
-        content: Text('${widget.recipe.title} tayyor bo\'ldi. Yoqimli ishstaha!'),
+      barrierDismissible: false,
+      builder: (ctx) => CupertinoAlertDialog(
+        title: const Column(
+          children: [
+            Icon(CupertinoIcons.check_mark_circled_solid, color: AppColors.primary, size: 40),
+            SizedBox(height: 8),
+            Text('🎉 Muvaffaqiyatli tugatdingiz!'),
+          ],
+        ),
+        content: Padding(
+          padding: const EdgeInsets.only(top: 8.0),
+          child: Text(
+            '"${widget.recipe.title}" tayyor bo\'ldi.\n\nYoqimli ishtaha! 🍽️✨',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 15),
+          ),
+        ),
         actions: [
           CupertinoDialogAction(
-            child: const Text('Rahmat'),
-            onPressed: () => Navigator.of(context).pop(),
+            isDefaultAction: true,
+            onPressed: () async {
+              await _audioPlayer.stop();
+              if (ctx.mounted) {
+                Navigator.of(ctx).pop();
+              }
+            },
+            child: const Text('Rahmat, yoqimli bo\'ldi'),
           ),
         ],
       ),
-    );
+    ).then((_) async {
+      await _audioPlayer.stop();
+    });
   }
 
   String _formatTimerTime(int totalSeconds) {

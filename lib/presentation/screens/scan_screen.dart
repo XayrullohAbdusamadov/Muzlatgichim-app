@@ -11,6 +11,7 @@ import '../providers/pantry_provider.dart';
 import '../providers/recipe_provider.dart';
 import '../widgets/ios_card.dart';
 import '../widgets/expiration_badge.dart';
+import '../widgets/add_ingredient_dialog.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
@@ -44,37 +45,54 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
 
   Future<void> _openCameraAndScan() async {
     try {
-      final status = await Permission.camera.request();
+      final status = await Permission.camera.status;
       if (status.isGranted) {
-        final XFile? photo = await _picker.pickImage(
-          source: ImageSource.camera,
-          maxWidth: 1024,
-          maxHeight: 1024,
-          imageQuality: 85,
-        );
-
-        if (photo != null) {
-          final bytes = await photo.readAsBytes();
-          setState(() {
-            _selectedImageBytes = bytes;
-            _scanResult = null;
-            _selectedForImport.clear();
-          });
-          _runAiScan(bytes);
+        await _launchCameraPicker();
+      } else if (status.isPermanentlyDenied) {
+        if (mounted) {
+          _showCameraPermissionDeniedDialog(permanentlyDenied: true);
         }
       } else {
-        if (mounted) {
-          _showCameraPermissionDeniedDialog();
+        final reqStatus = await Permission.camera.request();
+        if (reqStatus.isGranted) {
+          await _launchCameraPicker();
+        } else if (reqStatus.isPermanentlyDenied) {
+          if (mounted) {
+            _showCameraPermissionDeniedDialog(permanentlyDenied: true);
+          }
+        } else {
+          if (mounted) {
+            _showCameraPermissionDeniedDialog(permanentlyDenied: false);
+          }
         }
       }
     } catch (e) {
       if (mounted) {
-        _showCameraPermissionDeniedDialog();
+        _showCameraPermissionDeniedDialog(permanentlyDenied: false);
       }
     }
   }
 
-  void _showCameraPermissionDeniedDialog() {
+  Future<void> _launchCameraPicker() async {
+    final XFile? photo = await _picker.pickImage(
+      source: ImageSource.camera,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 85,
+    );
+
+    if (photo != null) {
+      final bytes = await photo.readAsBytes();
+      setState(() {
+        _selectedImageBytes = bytes;
+        _scanResult = null;
+        _selectedForImport.clear();
+      });
+      _runAiScan(bytes);
+    }
+  }
+
+  void _showCameraPermissionDeniedDialog({bool permanentlyDenied = false}) {
     showCupertinoDialog(
       context: context,
       builder: (ctx) => CupertinoAlertDialog(
@@ -86,10 +104,12 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
             Text('Kameraga ruxsat yo\'q'),
           ],
         ),
-        content: const Padding(
-          padding: EdgeInsets.only(top: 10.0),
+        content: Padding(
+          padding: const EdgeInsets.only(top: 10.0),
           child: Text(
-            'Muzlatgich mahsulotlarini skanerlash uchun kamingizga ruxsat berilishi kerak.\n\nQayta urinish uchun "Ruxsat berish" tugmasini bosing.',
+            permanentlyDenied
+                ? 'Muzlatgich mahsulotlarini skanerlash uchun ilova sozlamalaridan kameraga ruxsat berishingiz kerak.\n\nSozlamalarni ochish uchun "Sozlamalarni ochish" tugmasini bosing.'
+                : 'Muzlatgich mahsulotlarini skanerlash uchun kameraga ruxsat berilishi kerak.\n\nQayta urinish uchun "Ruxsat berish" tugmasini bosing.',
             textAlign: TextAlign.center,
           ),
         ),
@@ -100,11 +120,18 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
           ),
           CupertinoDialogAction(
             isDefaultAction: true,
-            onPressed: () {
+            onPressed: () async {
               Navigator.of(ctx).pop();
-              _openCameraAndScan();
+              if (permanentlyDenied) {
+                await openAppSettings();
+              } else {
+                _openCameraAndScan();
+              }
             },
-            child: const Text('Ruxsat berish & Qayta urinish', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(
+              permanentlyDenied ? 'Sozlamalarni ochish' : 'Ruxsat berish & Qayta urinish',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -519,7 +546,7 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
                                   ),
                                 ),
                                 Text(
-                                  item.categoryDisplayNameUzbek,
+                                  '${item.quantity} ${item.unit} • ${item.categoryDisplayNameUzbek}',
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: isDark
@@ -531,6 +558,36 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
                             ),
                           ),
                           ExpirationBadge(ingredient: item),
+                          const SizedBox(width: 8),
+                          CupertinoButton(
+                            padding: EdgeInsets.zero,
+                            minSize: 32,
+                            onPressed: () async {
+                              final updated = await AddIngredientModal.show(
+                                context,
+                                initialItem: item,
+                              );
+                              if (updated != null) {
+                                setState(() {
+                                  // Update item in detectedIngredients
+                                  final idx = _scanResult!.detectedIngredients.indexWhere((e) => e.id == item.id);
+                                  if (idx != -1) {
+                                    _scanResult!.detectedIngredients[idx] = updated;
+                                  }
+                                  // Update item in selectedForImport if present
+                                  final importIdx = _selectedForImport.indexWhere((e) => e.id == item.id);
+                                  if (importIdx != -1) {
+                                    _selectedForImport[importIdx] = updated;
+                                  }
+                                });
+                              }
+                            },
+                            child: const Icon(
+                              CupertinoIcons.pencil,
+                              color: AppColors.primary,
+                              size: 20,
+                            ),
+                          ),
                         ],
                       ),
                     );

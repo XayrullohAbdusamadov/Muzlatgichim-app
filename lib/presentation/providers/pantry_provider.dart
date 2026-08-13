@@ -110,6 +110,18 @@ class PantryProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> resetToDefault() async {
+    _items = await storageService.resetPantryToDefault();
+    _checkExpirationAlerts();
+    notifyListeners();
+  }
+
+  Future<void> clearAll() async {
+    _items = await storageService.clearAllPantryItems();
+    _checkExpirationAlerts();
+    notifyListeners();
+  }
+
   void _checkExpirationAlerts() {
     NotificationService.checkAndNotifyExpiringItems(_items);
   }

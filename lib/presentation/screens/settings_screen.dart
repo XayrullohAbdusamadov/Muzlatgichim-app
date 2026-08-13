@@ -55,19 +55,60 @@ class SettingsScreen extends StatelessWidget {
         actions: [
           CupertinoActionSheetAction(
             isDestructiveAction: true,
-            onPressed: () {
-              pantryProvider.loadPantry();
-              Navigator.of(ctx).pop();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: const Text('Muzlatgich dastlabki holatga qaytarildi! 🧊'),
-                  backgroundColor: AppColors.primary,
-                  behavior: SnackBarBehavior.floating,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-              );
+            onPressed: () async {
+              await pantryProvider.resetToDefault();
+              if (ctx.mounted) {
+                Navigator.of(ctx).pop();
+              }
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Text('Muzlatgich dastlabki holatga qaytarildi! 🧊'),
+                    backgroundColor: AppColors.primary,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                );
+              }
             },
             child: const Text('Ha, tiklash'),
+          ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          isDefaultAction: true,
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: const Text('Bekor qilish'),
+        ),
+      ),
+    );
+  }
+
+  void _showClearConfirmDialog(BuildContext context, PantryProvider pantryProvider) {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (ctx) => CupertinoActionSheet(
+        title: const Text('Muzlatgich tozalash'),
+        message: const Text('Haqiqatan ham muzlatgichdagi barcha mahsulotlarni o\'chirmoqchimisiz? Buni ortga qaytarib bo\'lmaydi.'),
+        actions: [
+          CupertinoActionSheetAction(
+            isDestructiveAction: true,
+            onPressed: () async {
+              await pantryProvider.clearAll();
+              if (ctx.mounted) {
+                Navigator.of(ctx).pop();
+              }
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Text('Muzlatgich tozalab bo\'shatildi! 🧹'),
+                    backgroundColor: AppColors.primary,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                );
+              }
+            },
+            child: const Text('Ha, hammasini o\'chirish'),
           ),
         ],
         cancelButton: CupertinoActionSheetAction(
@@ -310,6 +351,47 @@ class SettingsScreen extends StatelessWidget {
                                   SizedBox(height: 2),
                                   Text(
                                     'Namuna bazani qayta tiklash',
+                                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(CupertinoIcons.chevron_right, size: 16, color: Colors.grey),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const Divider(height: 1),
+
+                    // Clear Refrigerator Button
+                    InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () => _showClearConfirmDialog(context, pantryProvider),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFEE2E2),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: const Icon(CupertinoIcons.trash, color: AppColors.urgentRose, size: 20),
+                            ),
+                            const SizedBox(width: 14),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Muzlatgich tozalash',
+                                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.urgentRose),
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    'Barcha mahsulotlarni o\'chirish',
                                     style: TextStyle(fontSize: 12, color: Colors.grey),
                                   ),
                                 ],
