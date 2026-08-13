@@ -308,6 +308,81 @@ Generate diverse Uzbek recipes (National, Fast Food, Turkish, European, Zero-Was
           "3-qadam: Qasqonda 45 daqiqa davomida bug'da pishiring."
         ],
       ),
+      RecipeModel(
+        id: 'r_lagman',
+        title: 'Uyg\'urcha Lag\'mon',
+        prepTimeMinutes: 45,
+        difficulty: 'Murakkab',
+        caloriesApprox: 580,
+        recipeType: 'national',
+        matchingIngredients: ['Mol go\'shti', 'Pomidor', 'Piyoz', 'Un', 'Sabzi'],
+        missingIngredients: ['Sarimsoq', 'Jusay', 'Kashnich'],
+        stepByStepInstructions: [
+          "1-qadam: Cho'zma xamir tayyorlab, qaynab turgan suvda pishirib oling.",
+          "2-qadam: Go'sht va sabzavotlarni somoncha to'g'rab, baland olovda qovuring.",
+          "3-qadam: Sousga pomidor pastasi va ozgina suv solib dimlang va xamir ustiga solib torting."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_qozon_kabob',
+        title: 'Toshkentcha Qozon Kabob',
+        prepTimeMinutes: 40,
+        difficulty: 'O\'rtacha',
+        caloriesApprox: 710,
+        recipeType: 'national',
+        matchingIngredients: ['Mol go\'shti', 'Piyoz'],
+        missingIngredients: ['Kartoshka', 'Zira', 'Kashnich urug\'i'],
+        stepByStepInstructions: [
+          "1-qadam: Go'shtni yirik bo'laklarga bo'lib, ziravorlar bilan marinadlang.",
+          "2-qadam: Qozonda avval kartoshkalarni oltin ranggacha qovurib oling, so'ng go'shtni qizartiring.",
+          "3-qadam: Qozon tubiga kartoshka, ustiga go'shtni terib, ozgina suv quying va 40 daqiqa past olovda dimlang."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_shashlik',
+        title: 'Klassik Shashlik',
+        prepTimeMinutes: 30,
+        difficulty: 'O\'rtacha',
+        caloriesApprox: 480,
+        recipeType: 'national',
+        matchingIngredients: ['Mol go\'shti', 'Piyoz'],
+        missingIngredients: ['Limon', 'Kashnich urug\'i', 'Sirka'],
+        stepByStepInstructions: [
+          "1-qadam: Go'shtni o'rtacha bo'laklarga bo'ling va piyoz, ziravorlar hamda sirka bilan marinadlang.",
+          "2-qadam: Marinadlangan go'shtni kamida 2 soat muzlatgichda qoldiring.",
+          "3-qadam: Go'shtlarni sixlarga terib, ko'mir cho'g'ida har bir tomonini 10-15 daqiqa davomida pishiring."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_mastava',
+        title: 'Guruchli Mastava',
+        prepTimeMinutes: 45,
+        difficulty: 'Oson',
+        caloriesApprox: 380,
+        recipeType: 'national',
+        matchingIngredients: ['Mol go\'shti', 'Piyoz', 'Sabzi', 'Pomidor'],
+        missingIngredients: ['Guruch', 'Kartoshka', 'Qatiq'],
+        stepByStepInstructions: [
+          "1-qadam: Qozonda go'sht, piyoz, sabzi va pomidorni ketma-ketlikda yaxshilab qovuring.",
+          "2-qadam: Suv quyib qaynating va kartoshka bo'laklarini soling.",
+          "3-qadam: Guruchni yuvib soling va past olovda guruch pishguncha qaynating. Qatiq hamda ko'katlar bilan torting."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_dimlama',
+        title: 'Vitaminga Boy Dimlama',
+        prepTimeMinutes: 50,
+        difficulty: 'Oson',
+        caloriesApprox: 340,
+        recipeType: 'national',
+        matchingIngredients: ['Mol go\'shti', 'Sabzi', 'Piyoz', 'Pomidor'],
+        missingIngredients: ['Kartoshka', 'Karam', 'Sarimsoqpiyoz'],
+        stepByStepInstructions: [
+          "1-qadam: Qozon tubiga go'shtni terib chiqing va ustidan ketma-ketlikda piyoz, sabzi, pomidor va kartoshkalarni joylashtiring.",
+          "2-qadam: Eng ustiga karam barglarini yopib, sarimsoqpiyoz va ziravorlarni soling.",
+          "3-qadam: Qozon qopqog'ini mahkam yopib, past olovda 50 daqiqa davomida o'z suvida dimlang."
+        ],
+      ),
 
       // 2. Fast Food
       RecipeModel(
@@ -353,6 +428,66 @@ Generate diverse Uzbek recipes (National, Fast Food, Turkish, European, Zero-Was
           "1-qadam: Pitsa xamirini yoyib, to'g'ralgan pomidor va sous surting.",
           "2-qadam: Ustidan mo'l-ko'l pishloq va bazilik ko'katini seping.",
           "3-qadam: Qizdirilgan duxovkada 220°C da 12 daqiqa pishiring."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_hotdog',
+        title: 'Klassik Hot-dog',
+        prepTimeMinutes: 10,
+        difficulty: 'Oson',
+        caloriesApprox: 380,
+        recipeType: 'fast_food',
+        matchingIngredients: ['Bodring', 'Pomidor'],
+        missingIngredients: ['Sosiska', 'Bulochka', 'Ketchup', 'Xardal'],
+        stepByStepInstructions: [
+          "1-qadam: Bulochkani o'rtasidan ochib, pechda yoki tovada qizdirib oling.",
+          "2-qadam: Sosiskani suvda qaynatib yoki qovurib bulochka ichiga joylashtiring.",
+          "3-qadam: Pomidor, bodring, ketchup va xardal solib torting."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_shaurma',
+        title: 'Tovuqli Shaurma',
+        prepTimeMinutes: 20,
+        difficulty: 'Oson',
+        caloriesApprox: 450,
+        recipeType: 'fast_food',
+        matchingIngredients: ['Pomidor', 'Bodring', 'Piyoz'],
+        missingIngredients: ['Tovuq go\'shti', 'Lavash noni (Lavaş)', 'Sarimsoqli sous'],
+        stepByStepInstructions: [
+          "1-qadam: Tovuq go'shtini ziravorlar bilan qovurib, mayda bo'laklarga to'g'rang.",
+          "2-qadam: Lavash xamiriga sarimsoqli sous surting, ustidan pomidor, bodring va go'shtni qo'ying.",
+          "3-qadam: Shaurmani o'rab, quruq tovada ikki tomonini qizartirib oling."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_kartoshka_fri',
+        title: 'Klassik Kartoshka Fri',
+        prepTimeMinutes: 15,
+        difficulty: 'Oson',
+        caloriesApprox: 290,
+        recipeType: 'fast_food',
+        matchingIngredients: [],
+        missingIngredients: ['Kartoshka', 'O\'simlik yog\'i', 'Tuz'],
+        stepByStepInstructions: [
+          "1-qadam: Kartoshkalarni po'stidan tozalab, somoncha shaklida to'g'rang va sovuq suvda yuving.",
+          "2-qadam: Qog'oz sochiq yordamida kartoshkalarni yaxshilab quriting.",
+          "3-qadam: Qizib turgan ko'p yog'da (frityurda) 5-7 daqiqa davomida qizarguncha qovurib oling."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_doner',
+        title: 'Turkcha Doner Kabob',
+        prepTimeMinutes: 25,
+        difficulty: 'O\'rtacha',
+        caloriesApprox: 520,
+        recipeType: 'fast_food',
+        matchingIngredients: ['Mol go\'shti', 'Pomidor', 'Bodring', 'Piyoz'],
+        missingIngredients: ['Doner noni yoki pitasi', 'Sarimsoqli sous'],
+        stepByStepInstructions: [
+          "1-qadam: Mol go'shtini juda yupqa qilib to'g'rang va ziravorlar bilan tovada qovuring.",
+          "2-qadam: Pita nonini o'rtasidan ochib, ichiga tayyor go'shtni joylang.",
+          "3-qadam: Pomidor, bodring, piyoz halqalari va sarimsoqli sous solib issiqligida torting."
         ],
       ),
 
@@ -401,6 +536,66 @@ Generate diverse Uzbek recipes (National, Fast Food, Turkish, European, Zero-Was
           "3-qadam: Blenderda ezib, ustiga qizdirilgan qalampirli sariyog' quyib torting."
         ],
       ),
+      RecipeModel(
+        id: 'r_pide',
+        title: 'Turkcha Pide',
+        prepTimeMinutes: 35,
+        difficulty: 'O\'rtacha',
+        caloriesApprox: 510,
+        recipeType: 'turkish',
+        matchingIngredients: ['Mol go\'shti', 'Un', 'Pomidor', 'Piyoz'],
+        missingIngredients: ['Qattiq pishloq'],
+        stepByStepInstructions: [
+          "1-qadam: Xamirdan qayiqcha shakli yasab, o'rtasiga qiymali masalliq soling.",
+          "2-qadam: Ustiga qattiq pishloq seping.",
+          "3-qadam: 200°C darajali duxovkada 20 daqiqa davomida pishiring."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_ezogelin',
+        title: 'Turkcha Ezogelin Sho\'rvasi',
+        prepTimeMinutes: 30,
+        difficulty: 'Oson',
+        caloriesApprox: 290,
+        recipeType: 'turkish',
+        matchingIngredients: ['Sabzi', 'Piyoz'],
+        missingIngredients: ['Qizil yasmiq', 'Bulgur', 'Guruch', 'Yalpiz (Nane)'],
+        stepByStepInstructions: [
+          "1-qadam: Qozonda piyoz va mayda to'g'ralgan sabzini qovuring.",
+          "2-qadam: Yasmiq, bulgur, guruch va suv solib barchasi yumshaguncha qaynating.",
+          "3-qadam: Alohida idishda sariyog', tomat pastasi va yalpizni qizdirib, sho'rvaga qo'shing."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_adana_kebap',
+        title: 'Turkcha Adana Kabob',
+        prepTimeMinutes: 30,
+        difficulty: 'O\'rtacha',
+        caloriesApprox: 580,
+        recipeType: 'turkish',
+        matchingIngredients: ['Mol go\'shti', 'Piyoz'],
+        missingIngredients: ['Qizil bulg\'or qalampiri', 'Zira', 'Sumax'],
+        stepByStepInstructions: [
+          "1-qadam: Qiyma go'shtga mayda to'g'ralgan piyoz, qizil bulg'or qalampiri va ziravorlarni qo'shib yaxshilab qoring.",
+          "2-qadam: Qiymani sixlarga uzunchoq shaklda yopishtirib chiqing va muzlatgichda 30 daqiqa tindiring.",
+          "3-qadam: Sixlarni ko'mirda yoki duxovka panjarasida pishirib, piyoz va sumax bilan torting."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_kofte',
+        title: 'Turkcha Ko\'fte (Izgara Köfte)',
+        prepTimeMinutes: 20,
+        difficulty: 'Oson',
+        caloriesApprox: 410,
+        recipeType: 'turkish',
+        matchingIngredients: ['Mol go\'shti', 'Piyoz', 'Tuxum', 'Ko\'katlar'],
+        missingIngredients: ['Non talqoni', 'Sarimsoqpiyoz'],
+        stepByStepInstructions: [
+          "1-qadam: Go'sht qiymasiga qirqilgan piyoz, tuxum, non talqoni, sarimsoqpiyoz va ko'katlarni solib aralashtiring.",
+          "2-qadam: Qiymadan kichik yassi yumaloq shakllar yasab oling.",
+          "3-qadam: Tova yoki grilda har bir tomonini 4-5 daqiqa davomida chiroyli qizarguncha pishiring."
+        ],
+      ),
 
       // 4. Yevropa Taomlari
       RecipeModel(
@@ -433,6 +628,66 @@ Generate diverse Uzbek recipes (National, Fast Food, Turkish, European, Zero-Was
           "3-qadam: Sezar sousi va tuxum bilan bezatib torting."
         ],
       ),
+      RecipeModel(
+        id: 'r_carbonara',
+        title: 'Spagetti Karbonara',
+        prepTimeMinutes: 20,
+        difficulty: 'O\'rtacha',
+        caloriesApprox: 610,
+        recipeType: 'european',
+        matchingIngredients: ['Tuxum', 'Un'],
+        missingIngredients: ['Dudlangan go\'sht (Bekon)', 'Parmesano pishlog\'i', 'Qaymoq'],
+        stepByStepInstructions: [
+          "1-qadam: Spagetti makaronini qaynab turgan suvda pishirib oling.",
+          "2-qadam: Idishda tuxum sarig'ini maydalangan pishloq bilan aralashtiring.",
+          "3-qadam: Dudlangan go'shtni qovurib, tayyor makaron va tuxumli sous bilan tezda aralashtiring."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_mushroom_soup',
+        title: 'Qo\'ziqorinli Krem Sho\'rva',
+        prepTimeMinutes: 25,
+        difficulty: 'Oson',
+        caloriesApprox: 320,
+        recipeType: 'european',
+        matchingIngredients: ['Piyoz', 'Un'],
+        missingIngredients: ['Qo\'ziqorin (Shampinyon)', 'Qaymoq', 'Sariyog\''],
+        stepByStepInstructions: [
+          "1-qadam: Piyoz va to'g'ralgan qo'ziqorinlarni sariyog'da suvini tortguncha qovuring.",
+          "2-qadam: Ozgina un solib qovuring, so'ngra bulon yoki suv solib 10 daqiqa qaynating.",
+          "3-qadam: Sho'rvani blenderda ezib, qaymoq quying va past olovda yana 2 daqiqa qizdiring."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_ratatuy',
+        title: 'Fransuzcha Ratatuy',
+        prepTimeMinutes: 40,
+        difficulty: 'O\'rtacha',
+        caloriesApprox: 210,
+        recipeType: 'european',
+        matchingIngredients: ['Pomidor', 'Piyoz'],
+        missingIngredients: ['Baqlajon', 'Kabachki', 'Bulg\'or qalampiri', 'Zaytun yog\'i'],
+        stepByStepInstructions: [
+          "1-qadam: Baqlajon, kabachki va pomidorlarni bir xil yupqa halqa shaklida to'g'rang.",
+          "2-qadam: Qolip tubiga pomidor, piyoz va sarimsoqpiyozdan tayyorlangan sousni quying.",
+          "3-qadam: Sabzavot halqalarini ketma-ketlikda terib chiqib, ustidan zaytun yog'i va ziravorlar seping, so'ng pechda 40 daqiqa pishiring."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_greek_salad',
+        title: 'Gretsiya Salati',
+        prepTimeMinutes: 10,
+        difficulty: 'Oson',
+        caloriesApprox: 190,
+        recipeType: 'european',
+        matchingIngredients: ['Pomidor', 'Bodring', 'Piyoz'],
+        missingIngredients: ['Feta pishlog\'i', 'Zaytun mevalari', 'Zaytun yog\'i'],
+        stepByStepInstructions: [
+          "1-qadam: Pomidor, bodring va feta pishlog'ini yirik to'rtburchak shaklda to'g'rang.",
+          "2-qadam: Piyozni yarim halqa shaklida to'g'rab, zaytun mevalari bilan birga soling.",
+          "3-qadam: Salat ustiga zaytun yog'i, limon sharbati va oregano ziravorini seping."
+        ],
+      ),
 
       // 5. Zero-Waste (Isrofsiz)
       RecipeModel(
@@ -447,6 +702,66 @@ Generate diverse Uzbek recipes (National, Fast Food, Turkish, European, Zero-Was
           "1-qadam: Muddati tugayotgan sabzavot va masalliqlarni yuvib to'g'rang.",
           "2-qadam: Zaytun yog'i va murch solib tezda iste'mol qiling.",
           "3-qadam: Oziq-ovqat isrofgarchiligini 100% oldini oling!"
+        ],
+      ),
+      RecipeModel(
+        id: 'r_frittata',
+        title: 'Muzlatgich Frittatasi',
+        prepTimeMinutes: 15,
+        difficulty: 'Oson',
+        caloriesApprox: 240,
+        recipeType: 'zero_waste',
+        matchingIngredients: ['Tuxum', 'Pomidor', 'Ko\'katlar'],
+        missingIngredients: ['Har qanday qolgan sabzavotlar'],
+        stepByStepInstructions: [
+          "1-qadam: Muzlatgichdagi har qanday pishgan yoki xom sabzavotlarni to'g'rab, tovada qizdirib oling.",
+          "2-qadam: Tuxumlarni atalab, sabzavotlar ustidan quying.",
+          "3-qadam: Past olovda qopqog'ini yopib, 10 daqiqa yoki pechda pishirib oling."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_bread_pudding',
+        title: 'Pechda Qotgan Nonli Puding',
+        prepTimeMinutes: 20,
+        difficulty: 'Oson',
+        caloriesApprox: 310,
+        recipeType: 'zero_waste',
+        matchingIngredients: ['Tuxum', 'Sut'],
+        missingIngredients: ['Qotgan non', 'Shakar', 'Mayiz (ixtiyoriy)'],
+        stepByStepInstructions: [
+          "1-qadam: Qotgan nonni mayda bo'laklarga bo'lib, yog'langan qolipga tering.",
+          "2-qadam: Tuxum, sut va shakarni birga atalab, nonlarning ustidan quying va 10 daqiqa iviting.",
+          "3-qadam: 180°C duxovkada nonlar qizarib, sutli aralashma pishguncha 20 daqiqa pishiring."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_suhariki',
+        title: 'Sarimsoqli Non Suhariklari',
+        prepTimeMinutes: 10,
+        difficulty: 'Oson',
+        caloriesApprox: 150,
+        recipeType: 'zero_waste',
+        matchingIngredients: [],
+        missingIngredients: ['Qotgan non', 'Sarimsoqpiyoz', 'O\'simlik yog\'i'],
+        stepByStepInstructions: [
+          "1-qadam: Qotgan nonlarni mayda kubik yoki somoncha shaklida to'g'rang.",
+          "2-qadam: Idishda maydalangan sarimsoqpiyoz, tuz va o'simlik yog'ini aralashtirib, nonlar bilan to'liq qorishtiring.",
+          "3-qadam: Pechda 180°C darajada 8-10 daqiqa davomida qarsildoq bo'lguncha quriting."
+        ],
+      ),
+      RecipeModel(
+        id: 'r_vegetable_broth',
+        title: 'Muzlatgich Qoldiqlari Sabzavot Buloni',
+        prepTimeMinutes: 45,
+        difficulty: 'Oson',
+        caloriesApprox: 90,
+        recipeType: 'zero_waste',
+        matchingIngredients: ['Sabzi', 'Piyoz', 'Ko\'katlar'],
+        missingIngredients: ['Sabzavot po\'stlari yoki qoldiqlari', 'Murch'],
+        stepByStepInstructions: [
+          "1-qadam: Oshxonada qolgan toza sabzavot bo'laklari (sabzi, piyoz po'choqlari, selderey va ko'kat poyalari)ni yig'ing.",
+          "2-qadam: Ularni katta idishga solib, ustidan suv quying va qaynatishga qo'ying.",
+          "3-qadam: Past olovda 40 daqiqa qaynating, so'ngra elakdan o'tkazib, sho'rvalar uchun tayyor bulon sifatida muzlatgichda saqlang."
         ],
       ),
     ];
