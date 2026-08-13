@@ -561,7 +561,7 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
                           const SizedBox(width: 8),
                           CupertinoButton(
                             padding: EdgeInsets.zero,
-                            minSize: 32,
+                            minimumSize: const Size.square(32),
                             onPressed: () async {
                               final updated = await AddIngredientModal.show(
                                 context,

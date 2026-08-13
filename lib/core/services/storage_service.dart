@@ -89,7 +89,7 @@ class StorageService {
       IngredientModel(
         id: '2',
         name: 'Tuxum',
-        category: 'dairy',
+        category: 'other',
         quantity: 10.0,
         unit: 'dona',
         expirationDate: now.add(const Duration(days: 5)), // Fresh

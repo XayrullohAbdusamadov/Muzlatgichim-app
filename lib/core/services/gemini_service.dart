@@ -24,7 +24,8 @@ RULES:
 1. Detect all visible food ingredients.
 2. Assume basic staples exist (water, salt, pepper, oil, sugar).
 3. Generate Uzbek recipes matching various categories (National, Fast Food, Turkish, European, Zero-Waste).
-4. Return ONLY valid JSON matching this schema:
+4. Eggs (Tuxum) must be categorized as 'other' (not 'dairy').
+5. Return ONLY valid JSON matching this schema:
 
 {
   "detected_ingredients": [
@@ -221,7 +222,7 @@ Generate diverse Uzbek recipes (National, Fast Food, Turkish, European, Zero-Was
       IngredientModel(
         id: 'scan_4',
         name: 'Tuxum',
-        category: 'dairy',
+        category: 'other',
         quantity: 8.0,
         unit: 'dona',
         expirationDate: now.add(const Duration(days: 6)),
