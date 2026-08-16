@@ -8,7 +8,7 @@ class CreatorFooter extends StatelessWidget {
   const CreatorFooter({super.key});
 
   Future<void> _openTelegramChannel() async {
-    final Uri url = Uri.parse('https://t.me/HayrullohAdusamadov');
+    final Uri url = Uri.parse('https://t.me/HayrullohAbdusamadov');
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
       // Fallback
     }
@@ -86,7 +86,7 @@ class CreatorFooter extends StatelessWidget {
                     ),
                     children: const [
                       TextSpan(
-                        text: 't.me/HayrullohAdusamadov',
+                        text: 't.me/HayrullohAbdusamadov',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
