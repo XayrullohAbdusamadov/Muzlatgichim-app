@@ -23,20 +23,20 @@ void main() async {
         ChangeNotifierProvider(create: (_) => PantryProvider(storageService)),
         ChangeNotifierProvider(create: (_) => RecipeProvider(storageService)),
       ],
-      child: const PantryPulseApp(),
+      child: const MuzlatgichimApp(),
     ),
   );
 }
 
-class PantryPulseApp extends StatelessWidget {
-  const PantryPulseApp({super.key});
+class MuzlatgichimApp extends StatelessWidget {
+  const MuzlatgichimApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
 
     return MaterialApp(
-      title: 'PantryPulse — Aqlli Muzlatgich',
+      title: 'Muzlatgichim — Aqlli Muzlatgich',
       debugShowCheckedModeBanner: false,
       themeMode: themeProvider.themeMode,
       theme: ThemeData(
